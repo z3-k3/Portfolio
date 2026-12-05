@@ -13,7 +13,7 @@ const FOLDERS_URL = "/models/filing/folders.glb";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const FILE_NAMES = [
-  { id: "resume", name: "resume", doc: "/docs/resume.pdf?v=2" },
+  { id: "resume", name: "resume", doc: "/docs/resume.pdf?v=3" },
   { id: "projects", name: "projects" },
   { id: "bio", name: "bio" },
 ];
