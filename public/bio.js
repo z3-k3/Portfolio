@@ -1,16 +1,18 @@
 /**
- * Bio overlay. Edit BIO below (tools live in tool-floaters.js).
+ * Bio black screen. Edit BIO.paragraphs (and TOOLS in tool-floaters.js).
  */
-import { sfx } from "./sfx.js";
-import { createToolFloaters } from "./tool-floaters.js";
-import { escapeHtml } from "./util.js";
+import { sfx } from "./sfx.js?v=7";
+import { createToolFloaters } from "./tool-floaters.js?v=1";
+import { syncUrl, pathToRoute } from "./router.js?v=1";
 
 export const BIO = {
+  // Used in the short line under the paragraphs. Change if wrong.
   age: 17,
   location: "Florida",
   years: 3,
   visits: "140 million",
   loc: 94000,
+
   paragraphs: [
     "Name's Zeke. I'm 17 and I live in Florida.",
     "I build stuff on Roblox. Scripts, systems, UI. Sometimes the messy visual stuff too if nobody else is doing it. Started around three years ago and kind of never stopped.",
@@ -23,6 +25,17 @@ export const BIO = {
 const overlay = document.querySelector("[data-bio]");
 const bodyEl = document.querySelector("[data-bio-body]");
 const floatersEl = document.querySelector("[data-bio-floaters]");
+if (!overlay || !bodyEl) {
+  console.warn("bio overlay missing");
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function formatLoc(n) {
   if (!n) return "";
@@ -69,6 +82,7 @@ export function openBio() {
     floaters?.start();
   });
   sfx.paper();
+  syncUrl("bio");
 }
 
 export function closeBio() {
@@ -77,6 +91,8 @@ export function closeBio() {
   floaters?.stop();
   overlay.classList.remove("is-open");
   document.body.classList.remove("bio-open");
+  // Stay on /locker when leaving bio (not when Exit already moved URL to /)
+  if (pathToRoute() === "bio") syncUrl("locker");
   const finish = () => {
     if (open) return;
     overlay.hidden = true;
@@ -85,6 +101,11 @@ export function closeBio() {
   overlay.addEventListener("transitionend", finish, { once: true });
   window.setTimeout(finish, 700);
 }
+
+window.addEventListener("route:apply", (e) => {
+  if (e.detail?.route === "bio") openBio();
+  else closeBio();
+});
 
 overlay?.addEventListener("click", (e) => {
   if (e.target.closest?.("[data-bio-tool]")) return;
@@ -102,3 +123,5 @@ window.addEventListener("locker:openchange", (e) => {
 window.addEventListener("resize", () => {
   if (open) floaters?.resize();
 });
+
+window.__openBio = openBio;

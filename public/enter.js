@@ -3,6 +3,9 @@
  * Also wires logo letter hover for Chromebook / coarse pointers.
  */
 import { unlockAudio } from "./sfx.js?v=5";
+import { startRouter, bootRouteWhenReady } from "./router.js?v=1";
+
+startRouter();
 
 const gate = document.querySelector(".enter-gate");
 if (!gate) throw new Error("Missing .enter-gate");
@@ -16,6 +19,7 @@ async function enter() {
   await unlockAudio();
   document.body.classList.add("is-entered");
   window.dispatchEvent(new CustomEvent("site:entered"));
+  bootRouteWhenReady();
 
   const finish = () => {
     gate.remove();

@@ -6,8 +6,8 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { sfx } from "./sfx.js?v=7";
-import { openBio } from "./bio.js?v=12";
-import { openProjects } from "./projects.js?v=10";
+import { openBio } from "./bio.js?v=13";
+import { openProjects } from "./projects.js?v=11";
 
 const FOLDERS_URL = "/models/filing/folders.glb";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

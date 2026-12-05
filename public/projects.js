@@ -7,9 +7,9 @@
  * image    - fallback still if there's no youtube (optional)
  * links    - [{ label, url }] optional (game, github, site, …)
  */
-import { sfx } from "./sfx.js";
-import { createToolFloaters } from "./tool-floaters.js";
-import { escapeHtml } from "./util.js";
+import { sfx } from "./sfx.js?v=7";
+import { createToolFloaters } from "./tool-floaters.js?v=1";
+import { syncUrl, pathToRoute } from "./router.js?v=1";
 
 export const PROJECTS = [
   {
@@ -41,6 +41,9 @@ export const PROJECTS = [
 const overlay = document.querySelector("[data-projects]");
 const bodyEl = document.querySelector("[data-projects-body]");
 const floatersEl = document.querySelector("[data-projects-floaters]");
+if (!overlay || !bodyEl) {
+  console.warn("projects overlay missing");
+}
 
 let open = false;
 let lightboxOpen = false;
@@ -55,6 +58,14 @@ const floaters = floatersEl
       isActive: () => open,
     })
   : null;
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 /** Accept a bare id or any common YouTube URL. */
 export function youtubeId(value) {
@@ -265,6 +276,7 @@ export function openProjects() {
     floaters?.start();
   });
   sfx.paper();
+  syncUrl("projects");
 }
 
 export function closeProjects() {
@@ -274,6 +286,7 @@ export function closeProjects() {
   floaters?.stop();
   overlay.classList.remove("is-open");
   document.body.classList.remove("projects-open");
+  if (pathToRoute() === "projects") syncUrl("locker");
   const finish = () => {
     if (open) return;
     overlay.hidden = true;
@@ -283,6 +296,11 @@ export function closeProjects() {
   overlay.addEventListener("transitionend", finish, { once: true });
   window.setTimeout(finish, 700);
 }
+
+window.addEventListener("route:apply", (e) => {
+  if (e.detail?.route === "projects") openProjects();
+  else closeProjects();
+});
 
 overlay?.addEventListener("click", (e) => {
   if (e.target.closest?.("[data-bio-tool]")) return;
@@ -331,3 +349,5 @@ window.addEventListener("locker:openchange", (e) => {
 window.addEventListener("resize", () => {
   if (open) floaters?.resize();
 });
+
+window.__openProjects = openProjects;

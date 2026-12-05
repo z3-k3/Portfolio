@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { sfx } from "./sfx.js?v=7";
+import { syncUrl } from "./router.js?v=1";
 
 const MODEL_URL = "/models/case/locker.glb?v=3";
 const VIEW_Y = 0; // face camera straight-on (no slant)
@@ -297,6 +298,7 @@ function playEntranceFall() {
     canvas.style.transformOrigin = "";
     drop.active = false;
     shake.nextAt = -1;
+    signalLockerReady();
   };
 
   // Smoothly chase scale targets (keeps squash/stretch continuous)
@@ -459,8 +461,15 @@ function playEntranceFall() {
   requestAnimationFrame(tick);
 }
 
-function setOpen(next) {
-  if (!ready || drop.active) return;
+function signalLockerReady() {
+  if (window.__lockerReady) return;
+  window.__lockerReady = true;
+  window.dispatchEvent(new CustomEvent("locker:ready"));
+}
+
+function setOpen(next, { force = false } = {}) {
+  if (!ready) return;
+  if (drop.active && !force) return;
   const wasOpen = isOpen;
   isOpen = !!next;
   doorTarget = isOpen ? OPEN_ANGLE : 0;
@@ -473,15 +482,33 @@ function setOpen(next) {
   if (isOpen && !wasOpen) {
     sfx.unlock();
     sfx.doorOpen();
+    syncUrl("locker");
   }
   if (!isOpen && wasOpen) {
     sfx.unlock();
     sfx.doorClose();
+    syncUrl("home");
   }
   window.dispatchEvent(
     new CustomEvent("locker:openchange", { detail: { open: isOpen } })
   );
 }
+
+window.addEventListener("route:apply", (e) => {
+  const route = e.detail?.route || "home";
+  const wantOpen = route !== "home";
+  if (wantOpen === isOpen) return;
+  if (drop.active) {
+    // Fall still running — open/close as soon as it settles
+    const once = () => {
+      window.removeEventListener("locker:ready", once);
+      setOpen(wantOpen, { force: true });
+    };
+    window.addEventListener("locker:ready", once);
+    return;
+  }
+  setOpen(wantOpen, { force: true });
+});
 
 function toggleDoor() {
   setOpen(!isOpen);
