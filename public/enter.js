@@ -1,7 +1,8 @@
 /**
  * Minimal click-to-enter gate — unlocks audio, then crossfades to the site.
+ * Also wires logo letter hover for Chromebook / coarse pointers.
  */
-import { unlockAudio } from "./sfx.js";
+import { unlockAudio } from "./sfx.js?v=5";
 
 const gate = document.querySelector(".enter-gate");
 if (!gate) throw new Error("Missing .enter-gate");
@@ -31,3 +32,15 @@ gate.addEventListener("keydown", (e) => {
     enter();
   }
 });
+
+/** Class-based letter hover — CSS :hover alone fails when WebGL steals hits / on touch. */
+function bindLogoHover(root = document) {
+  root.querySelectorAll(".letter").forEach((el) => {
+    if (el.dataset.hoverBound) return;
+    el.dataset.hoverBound = "1";
+    el.addEventListener("pointerenter", () => el.classList.add("is-hover"));
+    el.addEventListener("pointerleave", () => el.classList.remove("is-hover"));
+  });
+}
+
+bindLogoHover();

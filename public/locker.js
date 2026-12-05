@@ -4,9 +4,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { sfx } from "./sfx.js";
+import { sfx } from "./sfx.js?v=7";
 
-const MODEL_URL = "/models/case/locker.glb";
+const MODEL_URL = "/models/case/locker.glb?v=3";
 const VIEW_Y = 0; // face camera straight-on (no slant)
 // Match Case.zip open pose (~142°); keep shy of flat so the door stays readable
 const OPEN_ANGLE = THREE.MathUtils.degToRad(118);
@@ -182,14 +182,23 @@ function sampleShake(u) {
   return { x, y, z, rx, ry, rz };
 }
 
+/** World-space size after first fit (before recentering again on resize). */
+const fittedSize = new THREE.Vector3();
+let cameraFitted = false;
+
 function resize() {
   const w = mount.clientWidth || 1;
   const h = mount.clientHeight || 1;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  if (cameraFitted) frameCamera();
 }
 
+/**
+ * Place the locker once so its feet sit on y=0 and XZ is centered.
+ * Safe to call only once after load.
+ */
 function fitCamera(object) {
   object.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(object);
@@ -199,14 +208,33 @@ function fitCamera(object) {
   object.position.x -= center.x;
   object.position.y -= box.min.y;
   object.position.z -= center.z;
+  fittedSize.copy(size);
+  cameraFitted = true;
+  frameCamera();
+}
 
-  const height = Math.max(size.y, 0.5);
-  const dist = Math.max(height * 2.7, size.x * 3.6, 2.3);
-  // Dead-on front view — also stash zoom endpoints
-  lookAt.set(0, height * 0.52, 0);
-  camHome.set(0, height * 0.5, dist);
-  // Mild dolly + FOV; CSS scales the frame so it reads as zoom, not approach
-  camClose.set(0, height * 0.52, dist * 0.62);
+/**
+ * Distance/FOV framing from current mount aspect — keeps headroom so the
+ * model never climbs into the title on short Chromebook viewports.
+ */
+function frameCamera() {
+  if (!cameraFitted) return;
+  const height = Math.max(fittedSize.y, 0.5);
+  const width = Math.max(fittedSize.x, 0.5);
+  const aspect = Math.max(camera.aspect || 1, 0.2);
+  const vFov = THREE.MathUtils.degToRad(HOME_FOV);
+  const halfH = height * 0.5;
+  const halfW = width * 0.5;
+  // Fit height + width into the frustum with padding
+  const distH = halfH / Math.tan(vFov / 2);
+  const distW = halfW / (Math.tan(vFov / 2) * aspect);
+  // Extra pull-back on short/wide frames so the top stays clear of the masthead
+  const shortPad = aspect > 1.35 ? 1.28 : aspect > 1.1 ? 1.2 : 1.14;
+  const dist = Math.max(distH, distW, 2.3) * shortPad;
+
+  lookAt.set(0, height * 0.48, 0);
+  camHome.set(0, height * 0.46, dist);
+  camClose.set(0, height * 0.5, dist * 0.62);
   camera.position.copy(camHome);
   camera.fov = HOME_FOV;
   camera.updateProjectionMatrix();
@@ -530,10 +558,37 @@ new GLTFLoader().load(
       door = null;
     }
 
+    if (!bodyMesh) {
+      console.warn("locker_body missing — open may look like a whole-model turn");
+    }
+
     root.scale.setScalar(BASE_SCALE);
     fitCamera(root);
     root.rotation.set(0, VIEW_Y, 0);
     basePos.copy(root.position);
+
+    // Debug: __locker.door.rotation.y should change; __locker.root.rotation.y stays VIEW_Y
+    window.__locker = {
+      root,
+      door,
+      body: bodyMesh,
+      model,
+      setOpen,
+      forceOpen() {
+        drop.active = false;
+        canvas.style.transform = "";
+        setOpen(true);
+      },
+      get dropActive() {
+        return drop.active;
+      },
+      get open() {
+        return isOpen;
+      },
+      get angle() {
+        return doorAngle;
+      },
+    };
 
     ready = true;
     resize();

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -6,15 +6,15 @@
     <title>zeke.locker</title>
     <meta name="description" content="indie developer portfolio" />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicon-180.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/styles.css?v=98" />
     <script type="importmap">
       {
         "imports": {
@@ -72,6 +72,7 @@
       >Contact Me!</a
     >
 
+    <!-- Inside-locker chrome — same masthead/sidepanel design; slides in from offscreen -->
     <div class="port-chrome" data-port-chrome aria-hidden="true">
       <header class="masthead port-chrome__masthead">
         <h1 class="logo" aria-label="zeke.locker">
@@ -83,7 +84,7 @@
           </span>
 
           <span class="dot" aria-hidden="true">
-            <img src="/dot-keyhole.png" alt="" width="48" height="48" />
+            <img src="/dot-keyhole.png?v=1" alt="" width="48" height="48" />
           </span>
 
           <span class="word" aria-hidden="true">
@@ -131,7 +132,7 @@
           </span>
 
           <span class="dot" aria-hidden="true">
-            <img src="/dot-keyhole.png" alt="" width="48" height="48" />
+            <img src="/dot-keyhole.png?v=1" alt="" width="48" height="48" />
           </span>
 
           <span class="word" aria-hidden="true">
@@ -147,38 +148,38 @@
         <p class="subtitle">indie developer portfolio</p>
       </header>
 
-      <aside class="sidepanel sidepanel--yours" aria-label="Your opens">
-        <p class="sidepanel__copy">
-          you’ve opened<br />this locker
-        </p>
-        <div class="visits" aria-live="polite">
-          <div class="visits__digits swap" data-yours-digits></div>
-        </div>
-        <p class="sidepanel__copy sidepanel__copy--after">times</p>
-      </aside>
-
-      <aside class="sidepanel sidepanel--opens" aria-label="Total opens">
-        <p class="sidepanel__copy">
-          people have opened<br />this locker
-        </p>
-        <div class="visits" aria-live="polite">
-          <div class="visits__digits swap" data-opens-digits></div>
-        </div>
-        <p class="sidepanel__copy sidepanel__copy--after">times so far</p>
-      </aside>
-
       <main class="stage">
+        <aside class="sidepanel sidepanel--yours" aria-label="Your opens">
+          <p class="sidepanel__copy">
+            you’ve opened<br />this locker
+          </p>
+          <div class="visits" aria-live="polite">
+            <div class="visits__digits swap" data-yours-digits></div>
+          </div>
+          <p class="sidepanel__copy sidepanel__copy--after">times</p>
+        </aside>
+
+        <aside class="sidepanel sidepanel--opens" aria-label="Total opens">
+          <p class="sidepanel__copy">
+            people have opened<br />this locker
+          </p>
+          <div class="visits" aria-live="polite">
+            <div class="visits__digits swap" data-opens-digits></div>
+          </div>
+          <p class="sidepanel__copy sidepanel__copy--after">times so far</p>
+        </aside>
+
         <div class="stage__model" aria-label="Interactive locker"></div>
         <div class="bubbles" aria-hidden="true"></div>
       </main>
     </div>
 
-    <script type="module" src="/enter.js"></script>
-    <script type="module" src="/locker.js"></script>
-    <script type="module" src="/bubbles.js"></script>
-    <script type="module" src="/sidepanels.js"></script>
-    <script type="module" src="/port-chrome.js"></script>
-    <script type="module" src="/filing.js"></script>
+    <script type="module" src="/enter.js?v=12"></script>
+    <script type="module" src="/locker.js?v=63"></script>
+    <script type="module" src="/bubbles.js?v=17"></script>
+    <script type="module" src="/sidepanels.js?v=13"></script>
+    <script type="module" src="/port-chrome.js?v=5"></script>
+    <script type="module" src="/filing.js?v=50"></script>
 
     <section class="connections" aria-label="Links">
       <ul class="connections__list">
