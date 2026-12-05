@@ -33,7 +33,7 @@ export const PROJECTS = [
     youtube: "https://youtu.be/Gvl-MjjuKLs",
   },
   {
-    title: "Flappy Bird",
+    title: "Flappy Bird (On a crappy laptop)",
     youtube: "https://youtu.be/XGdZ2PQ4um4",
   },
 ];
