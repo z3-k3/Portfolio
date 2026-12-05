@@ -5,15 +5,15 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { sfx } from "./sfx.js";
-import { openBio } from "./bio.js";
-import { openProjects } from "./projects.js";
+import { sfx } from "./sfx.js?v=7";
+import { openBio } from "./bio.js?v=12";
+import { openProjects } from "./projects.js?v=10";
 
 const FOLDERS_URL = "/models/filing/folders.glb";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const FILE_NAMES = [
-  { id: "resume", name: "resume", doc: "/docs/resume.pdf" },
+  { id: "resume", name: "resume", doc: "/docs/resume.pdf?v=2" },
   { id: "projects", name: "projects" },
   { id: "bio", name: "bio" },
 ];
@@ -501,3 +501,5 @@ function animate() {
 resize();
 window.addEventListener("resize", resize);
 animate();
+
+window.__filingFiles = FILE_NAMES;
