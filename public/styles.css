@@ -906,6 +906,7 @@ body.port-open .exit-link {
 
 @media (max-height: 600px) {
   .masthead {
+    gap: 0.25rem;
     padding-top: 0.4rem;
     padding-bottom: 0.2rem;
   }
@@ -915,7 +916,8 @@ body.port-open .exit-link {
   }
 
   .subtitle {
-    display: none;
+    font-size: clamp(0.65rem, 1.4vh, 0.78rem);
+    letter-spacing: 0.05em;
   }
 
   .connections {
