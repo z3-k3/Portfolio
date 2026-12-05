@@ -8,7 +8,8 @@ import { sfx } from "./sfx.js?v=7";
 import { syncUrl } from "./router.js?v=1";
 
 const MODEL_URL = "/models/case/locker.glb?v=3";
-const VIEW_Y = 0; // face camera straight-on (no slant)
+// Slight yaw so the hinge/right edge reads in 3D (not a flat billboard)
+const VIEW_Y = 0.28;
 // Match Case.zip open pose (~142°); keep shy of flat so the door stays readable
 const OPEN_ANGLE = THREE.MathUtils.degToRad(118);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
