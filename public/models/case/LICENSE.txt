@@ -1,0 +1,2 @@
+Case / metal locker pack from Case.zip (user-provided).
+Web copies under web/ (body = M.W.O.C, door = M.C.C, rack = Rack), textures resized to 1024.

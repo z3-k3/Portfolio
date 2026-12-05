@@ -1,0 +1,28 @@
+Sound credits
+=============
+
+door-close.mp3
+  Provided by site owner (door slam bang).
+
+Kenney UI Audio (CC0 1.0) — https://kenney.nl/assets/ui-audio
+  click1.wav, click3.wav, click5.wav
+  rollover1.wav, rollover3.wav, rollover5.wav
+  switch3.wav, switch7.wav, switch12.wav, switch14.wav
+  mouseclick1.wav
+
+pop.wav, pop-out.wav
+  From “Pop sounds” by EZduzziteh (CC0 1.0)
+  https://opengameart.org/content/pop-sounds-0
+  Files used: pop1.wav → pop.wav, pop2.wav → pop-out.wav
+  Human-made game SFX; not AI-generated.
+
+land.wav
+  Short utility WAV generated locally for this project (not ML/AI).
+
+paper1.wav, paper2.wav, paper3.wav
+  Trimmed/normalized from “Book Flip Sounds” by Voltiment555 (CC0 1.0)
+  https://opengameart.org/content/book-flip-sounds
+  Source clips: BookFlip2, BookFlip4, BookFlip12.
+
+Whoosh (open iris / fall air) is a lightweight Web Audio noise sweep
+restored from the site’s earlier non-sample SFX.

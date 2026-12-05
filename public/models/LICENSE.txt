@@ -1,0 +1,8 @@
+accent-locker.glb
+=================
+
+Based on Mint “Metal School Locker” (CC0 1.0):
+https://mint.gg/free-3d-models/metal-school-locker
+
+Recolored to #7f97ad. Door panel separated carefully for hinging.
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,62 @@
+{
+  "cross": [
+    7,
+    7
+  ],
+  "forbidden": [
+    0,
+    0
+  ],
+  "help": [
+    0,
+    0
+  ],
+  "left_ptr": [
+    0,
+    0
+  ],
+  "pencil": [
+    3,
+    19
+  ],
+  "pointing_hand": [
+    7,
+    1
+  ],
+  "size_all": [
+    15,
+    15
+  ],
+  "size_bdiag": [
+    8,
+    7
+  ],
+  "size_fdiag": [
+    8,
+    7
+  ],
+  "size_hor": [
+    11,
+    4
+  ],
+  "size_ver": [
+    4,
+    11
+  ],
+  "text": [
+    4,
+    9
+  ],
+  "up_arrow": [
+    5,
+    0
+  ],
+  "left_ptr_watch": [
+    0,
+    0
+  ],
+  "watch": [
+    0,
+    0
+  ]
+}

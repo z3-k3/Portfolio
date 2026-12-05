@@ -1,0 +1,15 @@
+Filing models
+
+box.glb / box-open.glb — Cardboard File Box
+  Source: mint.gg (CC0 1.0 Universal)
+  https://mint.gg/free-3d-models/cardboard-file-storage-box
+  box-open.glb = same mesh with lid faces removed for the port scene.
+
+folder.glb — Manila File Folder (unused in current scene; kept as fallback)
+  Source: mint.gg (CC0 1.0 Universal)
+  https://mint.gg/free-3d-models/manila-file-folder
+
+folders.glb — File Folders (snakegmf)
+  Purchased from CGTrader, Royalty Free License
+  https://www.cgtrader.com/ (File Folders 3d model by snakegmf)
+  Converted FBX → GLB for the web port scene.
