@@ -56,6 +56,15 @@ export const PROJECTS = [
       { label: "site", url: "https://zeke.locker" },
     ],
   },
+  {
+    kind: "websites",
+    title: "Roblox Verified Badge Tracker",
+    youtube: "https://youtu.be/ZmC92d-1Vt4",
+    links: [
+      { label: "github", url: "https://github.com/z3-k3/VerifiedTracker" },
+      { label: "site", url: "https://verified.zeke.locker" },
+    ],
+  },
   // —— Systems ——
   {
     kind: "systems",
