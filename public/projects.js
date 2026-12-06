@@ -32,11 +32,6 @@ export const PROJECTS = [
   },
   {
     kind: "games",
-    title: "Banana Clicker RNG",
-    youtube: "https://youtu.be/Gvl-MjjuKLs",
-  },
-  {
-    kind: "games",
     title: "Flappy Bird (On a crappy laptop)",
     youtube: "https://youtu.be/XGdZ2PQ4um4",
   },
@@ -70,6 +65,11 @@ export const PROJECTS = [
     kind: "systems",
     title: "Leaderstats UI System",
     youtube: "https://www.youtube.com/watch?v=qbisKFGamhk",
+  },
+  {
+    kind: "systems",
+    title: "Banana Clicker RNG",
+    youtube: "https://youtu.be/Gvl-MjjuKLs",
   },
   {
     kind: "systems",
