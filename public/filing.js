@@ -7,7 +7,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { sfx } from "./sfx.js?v=7";
 import { openBio } from "./bio.js?v=13";
-import { openProjects } from "./projects.js?v=19";
+import { openProjects } from "./projects.js?v=20";
 
 const FOLDERS_URL = "/models/filing/folders.glb";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

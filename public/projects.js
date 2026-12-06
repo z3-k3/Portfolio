@@ -62,7 +62,7 @@ export const PROJECTS = [
     youtube: "https://youtu.be/ZmC92d-1Vt4",
     links: [
       { label: "github", url: "https://github.com/z3-k3/VerifiedTracker" },
-      { label: "site", url: "https://verified.zeke.locker" },
+      { label: "site", url: "https://verifieds.zeke.locker/" },
     ],
   },
   // —— Systems ——
