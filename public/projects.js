@@ -1,6 +1,7 @@
 /**
  * Projects black screen — YouTube grid + lightbox.
  *
+ * kind     - "games" | "websites" | "systems" (section)
  * title    - card title
  * tag      - small label under the title (optional)
  * youtube  - video id OR full youtube/youtu.be url (optional)
@@ -11,8 +12,37 @@ import { sfx } from "./sfx.js?v=7";
 import { createToolFloaters } from "./tool-floaters.js?v=1";
 import { syncUrl, pathToRoute } from "./router.js?v=1";
 
+const SECTIONS = [
+  { id: "games", label: "Games" },
+  { id: "websites", label: "Websites" },
+  { id: "systems", label: "Systems" },
+];
+
 export const PROJECTS = [
+  // —— Games ——
   {
+    kind: "games",
+    title: "Border Security Horror Game",
+    youtube: "https://www.youtube.com/watch?v=y68INudcwDk",
+  },
+  {
+    kind: "games",
+    title: "Sandbox Game",
+    youtube: "https://youtu.be/fJMsil3ILi8",
+  },
+  {
+    kind: "games",
+    title: "Banana Clicker RNG",
+    youtube: "https://youtu.be/Gvl-MjjuKLs",
+  },
+  {
+    kind: "games",
+    title: "Flappy Bird (On a crappy laptop)",
+    youtube: "https://youtu.be/XGdZ2PQ4um4",
+  },
+  // —— Websites ——
+  {
+    kind: "websites",
     title: "Interactive Portfolio",
     youtube: "https://youtu.be/3s5eoc7YEO4",
     links: [
@@ -20,35 +50,29 @@ export const PROJECTS = [
       { label: "site", url: "https://zeke.locker" },
     ],
   },
+  // —— Systems ——
   {
-    title: "Border Security Horror Game",
-    youtube: "https://www.youtube.com/watch?v=y68INudcwDk",
-  },
-  {
-    title: "Sandbox Game",
-    youtube: "https://youtu.be/fJMsil3ILi8",
-  },
-  {
+    kind: "systems",
     title: "Simple Book System",
     youtube: "https://youtu.be/OIBZtlA4QYI",
   },
   {
+    kind: "systems",
     title: "Buy Egg UI animation",
     youtube: "https://youtu.be/Jpj-yh2P5EU",
   },
   {
+    kind: "systems",
     title: "Shop Animation",
     youtube: "https://www.youtube.com/watch?v=wUW714ek6Ng",
   },
   {
+    kind: "systems",
     title: "Leaderstats UI System",
     youtube: "https://www.youtube.com/watch?v=qbisKFGamhk",
   },
   {
-    title: "Banana Clicker RNG",
-    youtube: "https://youtu.be/Gvl-MjjuKLs",
-  },
-  {
+    kind: "systems",
     title: "Simple object pooling module",
     image: "/projects/pooler-service.png?v=1",
     links: [
@@ -58,10 +82,6 @@ export const PROJECTS = [
         url: "https://devforum.roblox.com/t/poolerservice-lightweight-object-pooling-module/4586943",
       },
     ],
-  },
-  {
-    title: "Flappy Bird (On a crappy laptop)",
-    youtube: "https://youtu.be/XGdZ2PQ4um4",
   },
 ];
 
@@ -78,7 +98,7 @@ let lightboxOpen = false;
 const floaters = floatersEl
   ? createToolFloaters(floatersEl, {
       getObstacles: () => [
-        bodyEl?.querySelector("[data-projects-grid]") || bodyEl,
+        bodyEl,
         overlay?.querySelector("[data-project-lightbox].is-open"),
       ],
       pad: 16,
@@ -280,12 +300,22 @@ function bindThumbFallbacks() {
 
 function render() {
   if (!bodyEl) return;
-  const cards = (PROJECTS || []).map(buildCard).join("");
-  bodyEl.innerHTML = `
-    <div class="projects-gate__grid" data-projects-grid>
-      ${cards || `<p class="projects-gate__empty">nothing here yet</p>`}
-    </div>
-  `;
+  const indexed = (PROJECTS || []).map((p, i) => ({ p, i }));
+  const sections = SECTIONS.map((sec) => {
+    const items = indexed.filter(({ p }) => p.kind === sec.id);
+    if (!items.length) return "";
+    return `
+      <section class="projects-gate__section" aria-labelledby="projects-${escapeHtml(sec.id)}">
+        <h2 class="projects-gate__section-title" id="projects-${escapeHtml(sec.id)}">${escapeHtml(sec.label)}</h2>
+        <div class="projects-gate__grid" data-projects-grid>
+          ${items.map(({ p, i }) => buildCard(p, i)).join("")}
+        </div>
+      </section>`;
+  }).filter(Boolean);
+
+  bodyEl.innerHTML = sections.length
+    ? `<div class="projects-gate__sections">${sections.join("")}</div>`
+    : `<p class="projects-gate__empty">nothing here yet</p>`;
   bindThumbFallbacks();
 }
 
