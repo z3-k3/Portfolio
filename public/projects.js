@@ -91,16 +91,6 @@ export const PROJECTS = [
   },
   {
     kind: "systems",
-    title: "Simple Book System",
-    youtube: "https://youtu.be/OIBZtlA4QYI",
-  },
-  {
-    kind: "systems",
-    title: "Buy Egg UI animation",
-    youtube: "https://youtu.be/Jpj-yh2P5EU",
-  },
-  {
-    kind: "systems",
     title: "Shop Animation",
     youtube: "https://www.youtube.com/watch?v=wUW714ek6Ng",
   },
