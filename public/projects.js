@@ -68,6 +68,11 @@ export const PROJECTS = [
   // —— Systems ——
   {
     kind: "systems",
+    title: "AFK System",
+    youtube: "https://youtu.be/HxsG_vq0Ex4",
+  },
+  {
+    kind: "systems",
     title: "24/7 Roblox Profile Manager",
     youtube: "https://youtu.be/H-6gLcnzX9U",
     links: [
