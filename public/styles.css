@@ -268,8 +268,14 @@ body.is-entered .enter-gate__label {
   margin: 0 auto;
   text-align: left;
   overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, #fff 28%, transparent) transparent;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge */
+}
+
+.projects-gate__inner::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none; /* Chromium / Safari */
 }
 
 .projects-gate__grid,
