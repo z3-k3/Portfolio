@@ -68,6 +68,11 @@ export const PROJECTS = [
   // —— Systems ——
   {
     kind: "systems",
+    title: "Butterfly System",
+    youtube: "https://youtu.be/Hz-9Disp7eg",
+  },
+  {
+    kind: "systems",
     title: "Bird System",
     youtube: "https://youtu.be/2rrLlIyNFbg",
   },
