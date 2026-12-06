@@ -68,6 +68,11 @@ export const PROJECTS = [
   // —— Systems ——
   {
     kind: "systems",
+    title: "Compass UI System",
+    youtube: "https://youtu.be/gJgseLVMkRg",
+  },
+  {
+    kind: "systems",
     title: "Advanced Inventory System",
     youtube: "https://youtu.be/MO2tF_sQigA",
   },
