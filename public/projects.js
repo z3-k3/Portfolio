@@ -13,16 +13,40 @@ import { syncUrl, pathToRoute } from "./router.js?v=1";
 
 export const PROJECTS = [
   {
-    title: "Buy Egg UI animation",
-    youtube: "https://youtu.be/Jpj-yh2P5EU",
-  },
-  {
     title: "Interactive Portfolio",
     youtube: "https://youtu.be/3s5eoc7YEO4",
     links: [
       { label: "github", url: "https://github.com/z3-k3/Portfolio" },
       { label: "site", url: "https://zeke.locker" },
     ],
+  },
+  {
+    title: "Border Security Horror Game",
+    youtube: "https://www.youtube.com/watch?v=y68INudcwDk",
+  },
+  {
+    title: "Sandbox Game",
+    youtube: "https://youtu.be/fJMsil3ILi8",
+  },
+  {
+    title: "Simple Book System",
+    youtube: "https://youtu.be/OIBZtlA4QYI",
+  },
+  {
+    title: "Buy Egg UI animation",
+    youtube: "https://youtu.be/Jpj-yh2P5EU",
+  },
+  {
+    title: "Shop Animation",
+    youtube: "https://www.youtube.com/watch?v=wUW714ek6Ng",
+  },
+  {
+    title: "Leaderstats UI System",
+    youtube: "https://www.youtube.com/watch?v=qbisKFGamhk",
+  },
+  {
+    title: "Banana Clicker RNG",
+    youtube: "https://youtu.be/Gvl-MjjuKLs",
   },
   {
     title: "Simple object pooling module",
@@ -34,30 +58,6 @@ export const PROJECTS = [
         url: "https://devforum.roblox.com/t/poolerservice-lightweight-object-pooling-module/4586943",
       },
     ],
-  },
-  {
-    title: "Leaderstats UI System",
-    youtube: "https://www.youtube.com/watch?v=qbisKFGamhk",
-  },
-  {
-    title: "Simple Book System",
-    youtube: "https://youtu.be/OIBZtlA4QYI",
-  },
-  {
-    title: "Border Security Horror Game",
-    youtube: "https://www.youtube.com/watch?v=y68INudcwDk",
-  },
-  {
-    title: "Shop Animation",
-    youtube: "https://www.youtube.com/watch?v=wUW714ek6Ng",
-  },
-  {
-    title: "Sandbox Game",
-    youtube: "https://youtu.be/fJMsil3ILi8",
-  },
-  {
-    title: "Banana Clicker RNG",
-    youtube: "https://youtu.be/Gvl-MjjuKLs",
   },
   {
     title: "Flappy Bird (On a crappy laptop)",
