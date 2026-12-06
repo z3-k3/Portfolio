@@ -38,6 +38,10 @@ body {
 }
 
 /* Blank click-to-enter — unlocks audio, then crossfades to the site */
+html.skip-enter .enter-gate {
+  display: none;
+}
+
 .enter-gate {
   position: fixed;
   inset: 0;

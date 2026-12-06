@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { sfx } from "./sfx.js?v=7";
-import { syncUrl } from "./router.js?v=1";
+import { syncUrl, pathToRoute } from "./router.js?v=1";
 
 const MODEL_URL = "/models/case/locker.glb?v=3";
 // Slight yaw so the hinge/right edge reads in 3D (not a flat billboard)
@@ -468,28 +468,48 @@ function signalLockerReady() {
   window.dispatchEvent(new CustomEvent("locker:ready"));
 }
 
-function setOpen(next, { force = false } = {}) {
+function revealPort() {
+  portRevealed = true;
+  document.body.classList.add("port-open");
+  document.body.style.setProperty("--open-t", "1");
+}
+
+function setOpen(next, { force = false, instant = false, silent = false } = {}) {
   if (!ready) return;
   if (drop.active && !force) return;
   const wasOpen = isOpen;
   isOpen = !!next;
   doorTarget = isOpen ? OPEN_ANGLE : 0;
+  if (instant) {
+    doorAngle = doorTarget;
+    if (door) {
+      door.rotation.x = 0;
+      door.rotation.y = doorAngle;
+      door.rotation.z = 0;
+    }
+  }
   // Black portfolio reveal only when the door finishes opening (see animate)
   if (!isOpen) {
-    if (portRevealed) sfx.whooshOut();
+    if (portRevealed && !silent) sfx.whooshOut();
     portRevealed = false;
     document.body.classList.remove("port-open");
+    document.body.style.setProperty("--open-t", "0");
   }
   if (isOpen && !wasOpen) {
-    sfx.unlock();
-    sfx.doorOpen();
-    syncUrl("locker");
+    if (!silent) {
+      sfx.unlock();
+      sfx.doorOpen();
+      syncUrl("locker");
+    }
   }
   if (!isOpen && wasOpen) {
-    sfx.unlock();
-    sfx.doorClose();
-    syncUrl("home");
+    if (!silent) {
+      sfx.unlock();
+      sfx.doorClose();
+      syncUrl("home");
+    }
   }
+  if (instant && isOpen) revealPort();
   window.dispatchEvent(
     new CustomEvent("locker:openchange", { detail: { open: isOpen } })
   );
@@ -498,17 +518,23 @@ function setOpen(next, { force = false } = {}) {
 window.addEventListener("route:apply", (e) => {
   const route = e.detail?.route || "home";
   const wantOpen = route !== "home";
-  if (wantOpen === isOpen) return;
+  // Inside the locker, play the door. Every other page restores in place.
+  const instant = route !== "locker";
+  if (wantOpen === isOpen) {
+    if (instant && wantOpen) revealPort();
+    return;
+  }
+  const opts = { force: true, instant, silent: instant };
   if (drop.active) {
     // Fall still running — open/close as soon as it settles
     const once = () => {
       window.removeEventListener("locker:ready", once);
-      setOpen(wantOpen, { force: true });
+      setOpen(wantOpen, opts);
     };
     window.addEventListener("locker:ready", once);
     return;
   }
-  setOpen(wantOpen, { force: true });
+  setOpen(wantOpen, opts);
 });
 
 function toggleDoor() {
@@ -620,13 +646,19 @@ new GLTFLoader().load(
 
     ready = true;
     resize();
-    const hh = Math.max(mount.clientHeight || window.innerHeight, 320);
-    canvas.style.transformOrigin = "50% 100%";
-    // Park above the frame until enter gate dismisses, then fall with audio
-    canvas.style.transform = `translate(${(-hh * 0.02).toFixed(1)}px, ${(-(hh * 1.15)).toFixed(1)}px) rotate(-4deg)`;
-    canvas.classList.add("is-ready");
-    modelReadyForFall = true;
-    tryStartFall();
+    if (pathToRoute() === "locker") {
+      const hh = Math.max(mount.clientHeight || window.innerHeight, 320);
+      canvas.style.transformOrigin = "50% 100%";
+      // Park above the frame until enter gate dismisses, then fall with audio
+      canvas.style.transform = `translate(${(-hh * 0.02).toFixed(1)}px, ${(-(hh * 1.15)).toFixed(1)}px) rotate(-4deg)`;
+      canvas.classList.add("is-ready");
+      modelReadyForFall = true;
+      tryStartFall();
+    } else {
+      canvas.style.transform = "";
+      signalLockerReady();
+      canvas.classList.add("is-ready");
+    }
   },
   undefined,
   (err) => {

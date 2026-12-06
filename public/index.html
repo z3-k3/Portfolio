@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>zeke.locker</title>
+    <script>
+      (function () {
+        var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+        if (path !== "/locker") document.documentElement.classList.add("skip-enter");
+      })();
+    </script>
     <meta name="description" content="indie developer portfolio" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="32x32" />
@@ -14,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=101" />
+    <link rel="stylesheet" href="/styles.css?v=102" />
     <script type="importmap">
       {
         "imports": {
@@ -174,8 +180,8 @@
       </main>
     </div>
 
-    <script type="module" src="/enter.js?v=13"></script>
-    <script type="module" src="/locker.js?v=65"></script>
+    <script type="module" src="/enter.js?v=14"></script>
+    <script type="module" src="/locker.js?v=66"></script>
     <script type="module" src="/bubbles.js?v=17"></script>
     <script type="module" src="/sidepanels.js?v=13"></script>
     <script type="module" src="/port-chrome.js?v=5"></script>
