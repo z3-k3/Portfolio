@@ -13,6 +13,33 @@ import { syncUrl, pathToRoute } from "./router.js?v=1";
 
 export const PROJECTS = [
   {
+    title: "Buy Egg UI animation",
+    youtube: "https://youtu.be/Jpj-yh2P5EU",
+  },
+  {
+    title: "Interactive Portfolio",
+    youtube: "https://youtu.be/3s5eoc7YEO4",
+    links: [
+      { label: "github", url: "https://github.com/z3-k3/Portfolio" },
+      { label: "site", url: "https://zeke.locker" },
+    ],
+  },
+  {
+    title: "Simple object pooling module",
+    image: "/projects/pooler-service.png?v=1",
+    links: [
+      { label: "github", url: "https://github.com/z3-k3/PoolerService" },
+      {
+        label: "devforum",
+        url: "https://devforum.roblox.com/t/poolerservice-lightweight-object-pooling-module/4586943",
+      },
+    ],
+  },
+  {
+    title: "Leaderstats UI System",
+    youtube: "https://www.youtube.com/watch?v=qbisKFGamhk",
+  },
+  {
     title: "Simple Book System",
     youtube: "https://youtu.be/OIBZtlA4QYI",
   },
