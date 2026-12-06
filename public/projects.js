@@ -68,6 +68,11 @@ export const PROJECTS = [
   // —— Systems ——
   {
     kind: "systems",
+    title: "Interactive Dialogue System",
+    youtube: "https://youtu.be/M7Nf7kwRndY",
+  },
+  {
+    kind: "systems",
     title: "Procedurally Generated Forest Environment",
     youtube: "https://youtu.be/e2avdOkODoo",
   },
