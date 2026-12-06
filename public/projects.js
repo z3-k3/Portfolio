@@ -22,8 +22,14 @@ export const PROJECTS = [
   // —— Games ——
   {
     kind: "games",
-    title: "Tree Game Project",
+    title: "Tree Game",
     youtube: "https://youtu.be/8SN3v3et2us",
+    links: [
+      {
+        label: "roblox",
+        url: "https://www.roblox.com/games/82572694747961/Forestry-Development",
+      },
+    ],
   },
   {
     kind: "games",
