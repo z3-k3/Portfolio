@@ -22,6 +22,11 @@ export const PROJECTS = [
   // —— Games ——
   {
     kind: "games",
+    title: "Tree Game Project",
+    youtube: "https://youtu.be/8SN3v3et2us",
+  },
+  {
+    kind: "games",
     title: "Border Security Horror Game",
     youtube: "https://www.youtube.com/watch?v=y68INudcwDk",
   },
